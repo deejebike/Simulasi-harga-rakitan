@@ -6,7 +6,7 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            max-width: 600px;
+            max-width: 650px;
             margin: 30px auto;
             background: #f8f8f8;
             padding: 20px;
@@ -26,11 +26,12 @@
             box-shadow: 0 0 5px rgba(0,0,0,0.1);
         }
 
-        select {
+        select, input {
             width: 100%;
             padding: 10px;
             margin-top: 8px;
             border-radius: 5px;
+            border: 1px solid #ccc;
         }
 
         #total {
@@ -82,9 +83,18 @@ async function loadProduk() {
 
         box.innerHTML = `
             <label><b>${kategori}</b></label>
+
             <select class="dropdown" data-kategori="${kategori}">
                 <option value="0">-- Pilih Produk --</option>
             </select>
+
+            <input 
+                type="number" 
+                class="qty" 
+                value="1" 
+                min="1"
+                placeholder="Jumlah"
+            >
         `;
 
         container.appendChild(box);
@@ -99,30 +109,5 @@ async function loadProduk() {
         });
     });
 
+    // Event listener untuk dropdown
     document.querySelectorAll(".dropdown").forEach(s => {
-        s.addEventListener("change", hitungTotal);
-    });
-}
-
-function hitungTotal() {
-    let total = 0;
-
-    document.querySelectorAll(".dropdown").forEach(s => {
-        total += parseInt(s.value);
-    });
-
-    document.getElementById("total").innerText = 
-        "Total: Rp " + total.toLocaleString();
-}
-
-function savePDF() {
-    const element = document.body;
-
-    html2pdf().from(element).save("Simulasi-Rakit-Sepeda.pdf");
-}
-
-loadProduk();
-</script>
-
-</body>
-</html>
